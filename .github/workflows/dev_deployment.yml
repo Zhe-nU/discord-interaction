@@ -34,7 +34,8 @@ jobs:
     steps:
     - uses: actions/checkout@v4
 
-    - run: |
+    - name: Create .env file
+      run: |
         echo "DISCORD_DEVELOPMENT_GUILD_ID=${{ vars.DATABASE_URL }}" >> .env
         echo "DISCORD_CLIENT_ID=${{ vars.API_KEY }}" >> .env
         echo "DISCORD_TOKEN=${{ secrets.API_KEY }}" >> .env
