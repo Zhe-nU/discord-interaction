@@ -21,6 +21,7 @@ jobs:
       with:
         node-version: ${{ matrix.node-version }}
 
+    - name: lint && test
       run: |
         npm run lint
         npm run test
