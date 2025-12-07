@@ -1,4 +1,4 @@
-name: NodeJS with Webpack
+name: DEV
 
 on:
   push:
@@ -28,23 +28,22 @@ jobs:
         npm run lint
         npm run test
 
-  # deploy:
-  #   needs: test
-  #   runs-on: self-hosted
+  build:
+    needs: test
+    runs-on: self-hosted
 
-  #   steps:
-  #   - uses: actions/checkout@v4
+    steps:
+    - uses: actions/checkout@v4
 
-  #   - name: Use Node.js 24.x
-  #     uses: actions/setup-node@v4
-  #     with:
-  #       node-version: 24.x
+    - name: Use Node.js 24.x
+      uses: actions/setup-node@v4
+      with:
+        node-version: 24.x
 
-  #   - name: Build and Deploy
-  #     env:
-  #       DEPLOYMENT_KEY: ${{ secrets.DEPLOYMENT_KEY }}
-  #     run: |
-  #       npm i
-  #       npm run build
-  #       # Add your deployment commands here, e.g., uploading files to a server
-  #       echo "Deploying application..."
+    - name: Build and Deploy
+      env:
+        DEPLOYMENT_KEY: ${{ secrets.DEPLOYMENT_KEY }}
+      run: |
+        npm i
+        npm run build
+        npm run start
