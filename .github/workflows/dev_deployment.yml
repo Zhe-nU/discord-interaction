@@ -42,6 +42,7 @@ jobs:
         echo "DISCORD_CLIENT_ID=${{ vars.API_KEY }}" >> .env
         echo "DISCORD_TOKEN=${{ secrets.API_KEY }}" >> .env
         echo "RMQ_URL=${{ secrets.API_KEY }}" >> .env
+        ls -la
 
     - name: Build and Deploy
       env:
