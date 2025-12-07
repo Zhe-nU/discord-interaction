@@ -32,6 +32,13 @@ jobs:
     needs: test
     runs-on: self-hosted
 
+    env:
+      NODE_ENV: development
+      DISCORD_DEVELOPMENT_GUILD_ID: ${{ env.DISCORD_DEVELOPMENT_GUILD_ID }}
+      DISCORD_CLIENT_ID: ${{ env.DISCORD_CLIENT_ID }}
+      DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
+      RMQ_URL: ${{ secrets.RMQ_URL }}
+
     steps:
     - uses: actions/checkout@v4
 
