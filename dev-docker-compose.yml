@@ -1,0 +1,8 @@
+services:
+  interaction:
+    build:
+      context: .
+      dockerfile: ./.docker/dockerfile.dev
+    environment:
+      - NODE_ENV=development
+    command: npm run start
