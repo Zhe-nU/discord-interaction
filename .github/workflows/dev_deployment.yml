@@ -12,19 +12,16 @@ jobs:
 
     strategy:
       matrix:
-        node-version: [20.x, 22.x, 24.x]
+        node-version: [24.x]
 
     steps:
     - uses: actions/checkout@v4
 
-    - name: Use Node.js ${{ matrix.node-version }}
-      uses: actions/setup-node@v4
+    - uses: actions/setup-node@v4
       with:
         node-version: ${{ matrix.node-version }}
 
-    - name: Build
       run: |
-        npm i
         npm run lint
         npm run test
 
@@ -33,25 +30,18 @@ jobs:
     runs-on: self-hosted
 
     environment: DEV
-    env:
-      NODE_ENV: development
-      DISCORD_DEVELOPMENT_GUILD_ID: ${{ vars.DISCORD_DEVELOPMENT_GUILD_ID }}
-      DISCORD_CLIENT_ID: ${{ vars.DISCORD_CLIENT_ID }}
-      DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
-      RMQ_URL: ${{ secrets.RMQ_URL }}
 
     steps:
     - uses: actions/checkout@v4
 
-    - name: Use Node.js 24.x
-      uses: actions/setup-node@v4
-      with:
-        node-version: 24.x
+    - run: |
+        echo "DISCORD_DEVELOPMENT_GUILD_ID=${{ var.DATABASE_URL }}" >> .env
+        echo "DISCORD_CLIENT_ID=${{ var.API_KEY }}" >> .env
+        echo "DISCORD_TOKEN=${{ secrets.API_KEY }}" >> .env
+        echo "RMQ_URL=${{ secrets.API_KEY }}" >> .env
 
     - name: Build and Deploy
       env:
         DEPLOYMENT_KEY: ${{ secrets.DEPLOYMENT_KEY }}
       run: |
-        npm i
-        npm run build
-        npm run start
+        docker compose -f dev-docker-compose.yml up -d --build
