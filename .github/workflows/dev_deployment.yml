@@ -35,8 +35,8 @@ jobs:
     - uses: actions/checkout@v4
 
     - run: |
-        echo "DISCORD_DEVELOPMENT_GUILD_ID=${{ var.DATABASE_URL }}" >> .env
-        echo "DISCORD_CLIENT_ID=${{ var.API_KEY }}" >> .env
+        echo "DISCORD_DEVELOPMENT_GUILD_ID=${{ vars.DATABASE_URL }}" >> .env
+        echo "DISCORD_CLIENT_ID=${{ vars.API_KEY }}" >> .env
         echo "DISCORD_TOKEN=${{ secrets.API_KEY }}" >> .env
         echo "RMQ_URL=${{ secrets.API_KEY }}" >> .env
 
