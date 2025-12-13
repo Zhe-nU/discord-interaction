@@ -11,7 +11,7 @@ export class PlayerService {
       channelId,
       userId,
     };
-    return this.playerClient.emit({ cmd: 'joinChannel' }, payload);
+    return this.playerClient.send({ cmd: 'joinChannel' }, payload);
   }
 
   listenEvent(payload: any) {

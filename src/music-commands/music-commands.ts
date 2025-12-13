@@ -1,6 +1,7 @@
 import type { SlashCommandContext } from '@neoryssy/necord';
 import { Context, Options, SlashCommand } from '@neoryssy/necord';
 import { Inject, Injectable } from '@nestjs/common';
+import { firstValueFrom } from 'rxjs';
 import { PlayerService } from 'src/player/player.service';
 import { JoinDto } from './join.dto';
 
@@ -22,7 +23,9 @@ export class MusicCommands {
     });
 
     const { guildId, user } = interaction;
-    this.playerService.joinChannel(guildId!, channel.id, user.id);
+    await firstValueFrom(
+      this.playerService.joinChannel(guildId!, channel.id, user.id),
+    );
 
     await interaction.editReply({ content: 'Joined your voice channel!' });
   }
