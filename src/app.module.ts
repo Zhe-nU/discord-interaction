@@ -18,7 +18,7 @@ import { PlayerModule } from './player/player.module';
       isGlobal: true,
       validationSchema: Joi.object({
         DISCORD_CLIENT_ID: Joi.string().required(),
-        DISCORD_DEVELOPMENT_GUILD_ID: Joi.string().required(),
+        DISCORD_DEVELOPMENT_GUILD_IDS: Joi.string().required(),
         DISCORD_TOKEN: Joi.string().required(),
         RMQ_URL: Joi.string().required(),
       }),

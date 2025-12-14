@@ -9,8 +9,9 @@ export class DiscordConfigService {
     return this.configService.get<string>('DISCORD_CLIENT_ID') || '';
   }
 
-  get devGuildId() {
-    return this.configService.get<string>('DISCORD_DEVELOPMENT_GUILD_ID') || '';
+  get devGuildIds() {
+    const ids = this.configService.get<string>('DISCORD_DEVELOPMENT_GUILD_IDS') || '';
+    return ids.split(',');
   }
 
   get token() {

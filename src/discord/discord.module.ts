@@ -18,7 +18,7 @@ import { DiscordService } from './discord.service';
           IntentsBitField.Flags.Guilds,
           IntentsBitField.Flags.GuildVoiceStates,
         ],
-        development: [config.devGuildId],
+        development: config.devGuildIds,
       }),
     }),
   ],
